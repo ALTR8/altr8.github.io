@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Site Water Check</title>
+  <link rel="shortcut icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="water-page">
+    <header class="intro">
+      <p class="eyebrow">Field record</p>
+      <h1>Site Water Check</h1>
+      <p class="intro-copy">Capture the site details while they’re fresh. Your draft saves on this device as you work.</p>
+      <p id="save-status" class="save-status" role="status" aria-live="polite">Not saved yet</p>
+    </header>
+    <section class="form-card" aria-labelledby="form-title">
+      <div class="form-card__topline"><h2 id="form-title">Site details</h2><p><span aria-hidden="true">*</span> Required</p></div>
+      <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+      <form id="water-form" novalidate>
+        <input type="hidden" name="submissionId" id="submission-id">
+        <div class="honeypot" aria-hidden="true"><label for="website">Website</label><input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></div>
+        <section class="form-section" aria-labelledby="site-heading"><h3 id="site-heading">Site</h3>
+          <div class="field-grid field-grid--two">
+            <div class="field"><label for="site-name">Site name <span aria-hidden="true">*</span></label><input id="site-name" name="siteName" type="text" maxlength="120" required><p class="field-error" id="site-name-error"></p></div>
+            <div class="field"><label for="date">Date <span aria-hidden="true">*</span></label><input id="date" name="date" type="date" required><p class="field-error" id="date-error"></p></div>
+          </div>
+          <div class="field address-search"><label for="address">Address / cross streets <span aria-hidden="true">*</span></label><div class="suggestion-wrap"><input id="address" name="address" type="text" maxlength="180" required aria-autocomplete="list" aria-controls="address-suggestions" aria-expanded="false"><div id="address-suggestions" class="suggestions" role="listbox" hidden></div></div><p class="field-help">Start typing for suggestions, or enter it manually.</p><p class="field-error" id="address-error"></p></div>
+          <div class="field-grid field-grid--two"><div class="field"><label for="latitude">Latitude N</label><input id="latitude" name="latitude" type="text" inputmode="decimal" maxlength="24" placeholder="e.g. 41.123456"><p class="field-error" id="latitude-error"></p></div><div class="field"><label for="longitude">Longitude W</label><input id="longitude" name="longitude" type="text" inputmode="decimal" maxlength="24" placeholder="e.g. 73.123456"><p class="field-error" id="longitude-error"></p></div></div>
+          <div class="field"><label for="recorded-by">Recorded by <span aria-hidden="true">*</span></label><input id="recorded-by" name="recordedBy" type="text" maxlength="100" required><p class="field-error" id="recorded-by-error"></p></div>
+        </section>
+        <section class="form-section" aria-labelledby="supply-heading"><h3 id="supply-heading">Supply points</h3>
+          <div class="field-grid field-grid--supply"><div class="field"><label for="water-fountains">Water fountains</label><input id="water-fountains" name="waterFountains" type="number" min="0" max="9999" step="1" inputmode="numeric"></div><div class="field"><label for="hose-bibs">Hose bibs</label><input id="hose-bibs" name="hoseBibs" type="number" min="0" max="9999" step="1" inputmode="numeric"></div><div class="field"><label for="curb-boxes">Curb boxes</label><input id="curb-boxes" name="curbBoxes" type="number" min="0" max="9999" step="1" inputmode="numeric"></div></div>
+          <div class="field-grid field-grid--hot-pit"><div class="field"><label for="hot-box">Hot box</label><select id="hot-box" name="hotBox"><option value="">Select</option><option>None</option><option>Electrified</option><option>Non-electrified</option></select></div><div class="field field--pit"><span class="field-label">Pit?</span><div class="choice-row"><label class="choice"><input type="radio" name="pit" value="Yes"><span>Yes</span></label><label class="choice"><input type="radio" name="pit" value="No"><span>No</span></label></div></div></div>
+          <div class="field"><label for="hose-bib-notes">Hose bib use / notes</label><textarea id="hose-bib-notes" name="hoseBibNotes" maxlength="1200" rows="3"></textarea></div>
+        </section>
+        <section class="form-section" aria-labelledby="meter-heading"><h3 id="meter-heading">Service and meter</h3>
+          <div class="field-grid field-grid--meter"><div class="field"><label for="service-size">Service size</label><select id="service-size" name="serviceSize" data-other-target="service-size-other"><option value="">Select</option><option>3/4&quot;</option><option>1&quot;</option><option>1 1/2&quot;</option><option>2&quot;</option><option>3&quot;</option><option>4&quot;</option><option>Other</option></select><input class="other-input" id="service-size-other" name="serviceSizeOther" type="text" maxlength="40" placeholder="Enter service size" hidden></div><div class="field"><label for="service-in">Service in</label><select id="service-in" name="serviceIn" data-other-target="service-in-other"><option value="">Select</option><option>Pit</option><option>Hot box</option><option>Curb box</option><option>Other</option></select><input class="other-input" id="service-in-other" name="serviceInOther" type="text" maxlength="80" placeholder="Enter location" hidden></div><div class="field"><label for="wm-size">WM size</label><select id="wm-size" name="wmSize" data-other-target="wm-size-other"><option value="">Select</option><option>5/8&quot;</option><option>3/4&quot;</option><option>1&quot;</option><option>1 1/2&quot;</option><option>2&quot;</option><option>3&quot;</option><option>Other</option></select><input class="other-input" id="wm-size-other" name="wmSizeOther" type="text" maxlength="40" placeholder="Enter meter size" hidden></div></div>
+          <div class="field-grid field-grid--meter-secondary"><div class="field"><label for="wm-serial">WM serial #</label><input id="wm-serial" name="wmSerial" type="text" maxlength="100"></div><div class="field"><label for="nsf-rating">NSF rating</label><input id="nsf-rating" name="nsfRating" type="text" maxlength="80"></div></div>
+          <div class="field"><span class="field-label">Meter unions loosened?</span><div class="choice-row"><label class="choice"><input type="radio" name="meterUnions" value="Yes"><span>Yes</span></label><label class="choice"><input type="radio" name="meterUnions" value="No"><span>No</span></label></div></div>
+        </section>
+        <section class="form-section" aria-labelledby="backflow-heading"><h3 id="backflow-heading">Backflow and shutoff</h3>
+          <div class="field-grid field-grid--backflow"><div class="field"><label for="backflow-size">Backflow size</label><select id="backflow-size" name="backflowSize" data-other-target="backflow-size-other"><option value="">Select</option><option>3/4&quot;</option><option>1&quot;</option><option>1 1/2&quot;</option><option>2&quot;</option><option>3&quot;</option><option>4&quot;</option><option>Other</option></select><input class="other-input" id="backflow-size-other" name="backflowSizeOther" type="text" maxlength="40" placeholder="Enter backflow size" hidden></div><div class="field"><label for="backflow-make">Backflow make / model</label><input id="backflow-make" name="backflowMake" type="text" maxlength="160"></div><div class="field"><label for="backflow-serial">Serial #</label><input id="backflow-serial" name="backflowSerial" type="text" maxlength="100"></div><div class="field"><label for="backflow-location">Backflow location</label><input id="backflow-location" name="backflowLocation" type="text" maxlength="160"></div><div class="field"><label for="curb-valve-location">Curb valve location</label><input id="curb-valve-location" name="curbValveLocation" type="text" maxlength="160"></div><div class="field"><span class="field-label">Curb valve secured?</span><div class="choice-row"><label class="choice"><input type="radio" name="curbValveSecured" value="Yes"><span>Yes</span></label><label class="choice"><input type="radio" name="curbValveSecured" value="No"><span>No</span></label></div></div></div>
+        </section>
+        <section class="form-section" aria-labelledby="notes-heading"><h3 id="notes-heading">Notes</h3><div class="field"><label for="follow-up">Notes / follow-up</label><textarea id="follow-up" name="followUp" maxlength="2000" rows="5"></textarea></div></section>
+        <section class="form-section" aria-labelledby="photos-heading"><h3 id="photos-heading">Photos</h3><div class="field"><label for="photos">Add photos</label><div class="upload-box"><input id="photos" name="attachments[]" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple><label for="photos" class="upload-label"><span class="upload-icon" aria-hidden="true">＋</span><span>Choose photos</span><small>Up to 2 photos · JPG, PNG, WEBP, or GIF · 3 MB max each</small></label><div id="photo-list" class="photo-list"></div></div><p class="field-error" id="photos-error"></p></div></section>
+        <div class="form-footer"><p class="privacy-note">Your draft stays on this device. Submitting sends the completed check and photos to the designated email.</p><button id="submit-button" type="submit"><span class="button-label">Submit check</span><span class="button-spinner" aria-hidden="true"></span></button></div>
+      </form>
+    </section>
+    <section id="success-state" class="success-card" aria-labelledby="success-title" hidden><div class="success-mark" aria-hidden="true">✓</div><p class="eyebrow">All set</p><h2 id="success-title">Water check submitted.</h2><p>Your reference number is <strong id="success-id"></strong>. Keep it handy in case you need to follow up.</p></section>
+    <footer class="site-footer"><span>Site Water Check</span><span class="attribution">Address suggestions © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span></footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
